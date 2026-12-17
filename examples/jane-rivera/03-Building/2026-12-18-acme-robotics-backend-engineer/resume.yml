@@ -1,0 +1,44 @@
+target:
+  company: "Acme Robotics"
+  role: "Backend Engineer, Fleet Data"
+
+headline: "Backend Engineer · Event pipelines and Postgres"
+
+summary: >
+  Backend engineer who makes event pipelines boring: idempotent under replay, observable,
+  and fast. At Northwind Freight I rebuilt carrier ingest so replayed events stop
+  double-counting and cut tracking-page p95 from 1.8 s to 240 ms on Postgres.
+
+skills:
+  - label: Languages
+    items: [Python, SQL, Go, TypeScript]
+  - label: Data
+    items: [Postgres, Kafka, Redis, materialized views]
+  - label: Observability
+    items: [Prometheus, Grafana]
+  - label: Backend & infra
+    items: [FastAPI, Django, Celery, AWS, Docker, Terraform]
+
+experience:
+  - role: northwind
+    bullets:
+      - from: nw-ingest
+        text: "**Made the carrier event pipeline idempotent under replay**: workers keyed on a hash of each event, so reconnect bursts stopped double-counting; duplicate shipment events fell from about 3% to near zero"
+      - nw-pg
+      - from: nw-oncall
+        text: "**Owned observability and on-call for the ingest path**: runbooks and alert rules that took pages per week from 11 to 3 over two quarters"
+      - nw-mentor
+  - role: harbor
+    bullets:
+      - hb-etl
+      - hb-sched
+
+projects:
+  - project: queuewatch
+    bullets: [qw-core, qw-adopt]
+  - project: tilecache
+    bullets: [tc-core]
+
+education: profile
+credentials: ["AWS Certified Developer – Associate"]
+max_pages: 1

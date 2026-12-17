@@ -1,0 +1,21 @@
+name: build example
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Build the fictional example (fails if any check fails)
+        run: python 04-Utilities/scripts/rp.py build examples/jane-rivera/03-Building/2026-12-18-acme-robotics-backend-engineer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: example-pdfs
+          path: examples/jane-rivera/03-Building/2026-12-18-acme-robotics-backend-engineer/out/

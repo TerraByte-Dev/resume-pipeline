@@ -1,0 +1,46 @@
+# ---------------------------------------------------------------------------
+# resume.yml: ONE job's resume. You (or your agent) only choose and order here.
+# Facts live upstream: PROFILE.md (roles + their bullets) and
+# 01-Project_Index/ (projects + their bullets). See them all with:
+#     python 04-Utilities/scripts/rp.py pool
+# Build + check:  python 04-Utilities/scripts/rp.py build <this folder>
+# ---------------------------------------------------------------------------
+target:
+  company: "{{COMPANY}}"
+  role: "{{ROLE}}"
+
+# The line under your name. Mirror the posting's title if it's honest to.
+headline: "{{HEADLINE}}"
+
+# 2-3 sentences: what you build, the proof, the edge. Every number here must
+# already exist in a pool bullet, or the check fails.
+summary: >
+  {{SUMMARY}}
+
+# Rows of skills, most relevant row first. Anything not in
+# 01-Project_Index/SKILLS.md gets a warning.
+skills:
+  - label: Languages
+    items: ["{{LANGUAGE}}"]
+
+# Roles from PROFILE.md by id, newest first. Bullets are pool ids.
+# To reword one for this job, keep where it came from:
+#   - from: some-bullet-id
+#     text: "Same fact, the posting's vocabulary. **Bold** the lead."
+# A reworded bullet may not add a number its source doesn't have.
+experience:
+  - role: "{{ROLE_ID}}"
+    bullets:
+      - "{{BULLET_ID}}"
+
+# Projects from 01-Project_Index by slug. `meta` overrides the tech line.
+projects:
+  - project: "{{PROJECT_SLUG}}"
+    bullets:
+      - "{{BULLET_ID}}"
+
+education: profile        # "profile" pulls PROFILE.md's education list
+credentials: []           # only names under "Held" in CREDENTIALS.md
+
+max_pages: 1
+# style: { accent: "#1d4ed8", paper: us-letter, size: 10 }   # or a4

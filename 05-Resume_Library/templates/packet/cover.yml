@@ -1,0 +1,32 @@
+# ---------------------------------------------------------------------------
+# cover.yml: the letter that ships with this packet. Delete the file if the
+# application doesn't want one. Same honesty rule: every number in here must
+# already exist in a pool bullet.
+#
+# Four short paragraphs. A fifth means one of the four is doing another's job.
+#   1. Hook: one true, specific story matched to this role. Not a resume
+#      summary. Test: could it open a letter to any other company? Then rewrite.
+#   2. Core fit: your strongest project mapped onto their hardest requirement
+#      (the one they wrote most carefully). Name the mechanism, not the buzzword.
+#   3. Judgement: where you would NOT reach for the obvious tool here, and why.
+#      Ground it in their situation. This is the paragraph most letters skip.
+#   4. Close: what you'd want to be measuring 90 days in, then one line asking
+#      for a specific, small next step. Then stop.
+# ---------------------------------------------------------------------------
+date: auto                # today's date, or type one: "March 3, 2027"
+recipient:
+  name: ""                # a real name if findable; never guess one
+  team: "{{TEAM}}"
+  company: "{{COMPANY}}"
+  location: ""
+salutation: "Dear {{HIRING_MANAGER_OR_TEAM}},"
+paragraphs:
+  - >
+    {{HOOK}}
+  - >
+    {{CORE_FIT}}
+  - >
+    {{JUDGEMENT}}
+  - >
+    {{CLOSE}}
+closing: "Thank you,"
