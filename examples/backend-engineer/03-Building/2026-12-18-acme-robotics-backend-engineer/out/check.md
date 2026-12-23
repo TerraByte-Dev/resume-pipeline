@@ -5,8 +5,6 @@
 ## Notes
 - Posting terms on the page (must-have): 6 of 6.
 - Posting terms on the page (nice-have): 3 of 4.
-- Resume: 1 page, 10pt, last page 92% full.
-- Read the PDF's text back: every line is there, in order.
 
 ## What they asked for, and where you prove it
 | Posting term | | On your resume |
@@ -32,8 +30,3 @@ A script can't judge meaning. Read each pair.
 **nw-oncall**
 - on record: Wrote the on-call runbooks and alert rules for the ingest path; pages per week dropped from 11 to 3 over two quarters
 - on resume: Wrote the observability and on-call playbook for the ingest path: runbooks and alert rules that took pages per week from 11 to 3 over two quarters
-
-## Built
-- out/NathanReed_AcmeRobotics_Resume.pdf
-- out/NathanReed_AcmeRobotics_CoverLetter.pdf
-- out/resume.txt
