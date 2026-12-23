@@ -1,5 +1,9 @@
 # build scratch
 .build/
+brief.md
+brief-setup.md
+reply.md
+*.bak
 __pycache__/
 *.pyc
 .DS_Store

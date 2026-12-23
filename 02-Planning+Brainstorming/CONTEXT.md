@@ -46,8 +46,8 @@ written down in `02` is a decision; a gap discovered in `03` becomes an invented
 ## Outputs / Handoff
 - A scoped plan. For a posting, the plan *is* the normalized doc's Fit / Gaps / Suggested angle
   sections; for anything else a free-form `.md` is fine.
-- **Carry → `03-Building`:** `rp.py new "<Company>" "<Role>" [--base <line>]` opens a packet; copy
-  the normalized posting doc into it as `posting.md` so the keyword check can read it.
+- **Carry → `03-Building`:** `rp.py new "<Company>" "<Role>" [--base <line>]` with
+  `--posting <the normalized doc>` opens a packet. `rp.py match <packet>` then ranks your bullets for it.
 
 ## Intake — the `INBOX/`
 - **`INBOX/`** is the one structured part of this room: the front door where postings land.
@@ -55,7 +55,7 @@ written down in `02` is a decision; a gap discovered in `03` becomes an invented
   `INBOX/1-normalized/`, scores its fit against `01`, and tracks it in `INBOX/_QUEUE.md`.
   Read `INBOX/README.md` for the contract. A shortlisted job graduates into a plan here.
 - For where to find postings in the first place, see the `scout` skill
-  (`../.claude/skills/scout/SKILL.md`). Intake itself is the `intake` skill.
+  (`../.agents/skills/scout/SKILL.md`). Intake itself is the `intake` skill.
 
 ## Conventions
 - Achievements come from `01` only — research informs *positioning*, it never invents facts.
@@ -64,7 +64,7 @@ written down in `02` is a decision; a gap discovered in `03` becomes an invented
   files for the target if you keep them (e.g. `acme-ai-engineer.md`).
 
 ## Links
-- Floor plan → `../CLAUDE.md`
+- Floor plan → `../AGENTS.md`
 - Source of truth → `../01-Project_Index/CONTEXT.md`
 - Intake contract → `INBOX/README.md`
 - Next room → `../03-Building/CONTEXT.md`

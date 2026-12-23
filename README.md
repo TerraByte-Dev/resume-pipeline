@@ -1,118 +1,119 @@
 # resume-pipeline
 
-**A folder your coding agent runs to tailor your resume to every job, without making anything up.**
+**Paste a job posting. Get a resume and cover letter built for that one job, from things you actually did.**
 
-You write down what you've actually done, once. For each job, the agent picks the bullets that
-prove what *that* posting asks for, writes a cover letter, and builds both as PDFs. A checker
-refuses to build if a line doesn't trace back to your records, a number got inflated, or a
-certification you don't hold sneaks in.
-
-Works with Claude Code (as slash commands), Codex, Cursor, or any agent that can read files.
+You tell it your work history once, in an interview. After that, any AI you like picks the parts
+that answer *this* posting, words them the way the posting does, writes a letter in your voice, and
+builds both as PDFs. A script then compares every line with your records and stops the build when
+something got invented.
 
 <p align="center">
-  <img src="docs/assets/example-resume.png" width="49%" alt="Example tailored resume for a fictional candidate">
-  <img src="docs/assets/example-cover.png" width="49%" alt="Matching cover letter">
+  <img src="docs/assets/one-person-two-jobs.png" alt="Two resumes for the same fictional person, tailored to two different jobs">
 </p>
-<p align="center"><sub>Built from <code>examples/jane-rivera/</code>. Jane is fictional.</sub></p>
+<p align="center"><sub>Same person, same records, two postings. Fictional, built from <code>examples/backend-engineer/</code>.
+There's a <a href="examples/restaurant-manager/">restaurant manager</a> too: this isn't only for tech jobs.</sub></p>
 
-## Quick start
+## Start
+
+You need Python 3.9 or newer.
 
 ```bash
 git clone https://github.com/TerraByte-Dev/resume-pipeline my-resumes
 cd my-resumes
-pip install -r requirements.txt          # PyYAML + Typst. No LaTeX.
-
-# see it work on the fictional example
-python 04-Utilities/scripts/rp.py build examples/jane-rivera/03-Building/2026-12-18-acme-robotics-backend-engineer
+python -m pip install -r requirements.txt
+python 04-Utilities/scripts/rp.py status
 ```
 
-Then open your agent in the folder:
+Your copy will hold your phone number and history. **Don't push it to a public repo.**
 
-| | Claude Code | Any other agent |
-|---|---|---|
-| One-time setup interview (20–40 min) | `/setup` | "Follow `.claude/skills/setup/SKILL.md`" |
-| Tailor for a job | `/apply <job link>` | "Follow `.claude/skills/apply/SKILL.md` for `<link>`" |
+Then pick how you use AI:
 
-Your clone holds your real data, so **keep it private** (or don't push it anywhere).
+### An AI that can work in a folder
 
-## How it works
+Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, Cline, OpenCode, Zed, Aider and others.
+Open this folder in it and say:
+
+1. **"Set me up."** An interview, 20 to 40 minutes, once.
+2. **"Apply to this:"** and a link or the pasted posting. As often as you like.
+
+It finds its instructions in `AGENTS.md`. If yours doesn't, say "read AGENTS.md first".
+
+### A chat window
+
+ChatGPT, Claude, Gemini, a local model: anything you can paste text into.
+
+```bash
+python 04-Utilities/scripts/rp.py brief setup                   # writes brief-setup.md. Paste it in, answer the questions
+python 04-Utilities/scripts/rp.py accept setup reply.md         # turns the AI's last answer into your files
+
+python 04-Utilities/scripts/rp.py new "Acme" "Backend Engineer" --posting job.txt
+python 04-Utilities/scripts/rp.py brief 03-Building/<packet>              # writes brief.md. Paste it in
+python 04-Utilities/scripts/rp.py accept 03-Building/<packet> reply.md    # checks the answer and builds the PDFs
+```
+
+If the check finds a problem, run `brief` again: the new one includes what to fix. A job brief leaves
+out your phone, email, address and pay. The setup interview is about you, so it can't.
+
+## What makes it personal
+
+- **Your evidence, ranked for this posting.** `rp.py match` lines your bullets up against what they
+  asked for and shows the gaps.
+- **Their words for your facts.** A bullet can be reworded per job, and keeps a link to the original.
+- **Your voice.** You paste in something you wrote; the letters copy how it sounds.
+- **The order that sells you here.** Projects first for a career changer, education first for a new
+  graduate, a languages section for the job that wants one.
+- **A letter with an opinion.** The template asks what you'd do differently there, and makes you name
+  the gap they'll notice.
+
+## What the check does, and doesn't
+
+It stops the build for a number, tool, employer, skill, certificate, title or degree your records
+don't have, and for a bullet filed under the wrong job. It flags bigger verbs ("led", "owned") and
+must-haves you claim with nothing to back them. After building, it reads the PDF's text back to
+make sure application software gets every line in order.
+
+**It compares words and numbers. It can't judge meaning.** "Helped with" can still become "was
+central to". So each report prints every reworded line under your original, and you read them before
+you send anything. [The full list](03-Building/CONTEXT.md#what-the-check-catches).
+
+It also won't get you past a filter on keywords alone, and nobody honest can promise you that.
+
+## How it's put together
 
 ```
-PROFILE.md  +  01-Project_Index/*.md          ← you, written once: roles and projects,
-        │                                        each with resume bullets that have ids
-        ▼
-   "the pool"  ── rp.py pool ──►  every bullet you can use, with tags
-        │
-        ▼
+PROFILE.md + 01-Project_Index/     your jobs, projects, skills, certificates. Written once
+            │
+            ▼
 03-Building/<date>-<company>-<role>/
-   posting.md    the job, normalized, with its must-have keywords
-   resume.yml    which bullet ids, in what order (+ headline, summary, skills)
-   cover.yml     four paragraphs
-        │
-        ▼  rp.py build  →  check  →  Typst
-   out/<Name>_<Company>_Resume.pdf · _CoverLetter.pdf · resume.txt · check.md
+   posting.md     the job, and what they asked for
+   resume.yml     which of your bullets, in what order, in whose words
+   cover.yml      four short paragraphs
+            │
+            ▼   rp.py build
+   out/           Resume.pdf · CoverLetter.pdf · resume.txt · check.md
 ```
 
-A tailored resume is a **selection** from the pool, never a rewrite from memory. To reword a
-bullet in the posting's vocabulary you keep `from: <id>`, so it still traces back.
-
-### What `rp.py check` enforces
-
-| Fails the build | Reports |
+| Folder | |
 |---|---|
-| A bullet id that isn't in the pool | Posting keywords on the page (must / nice) |
-| A reworded bullet that adds a number its source doesn't have | Skills you listed that `SKILLS.md` doesn't |
-| A number in the summary or cover letter that appears nowhere in the pool | Page count |
-| A certification not under **Held** in `CREDENTIALS.md` | |
-| Leftover `{{PLACEHOLDER}}` tokens | |
-| Going past the page budget (default one page) | |
+| `00-Setup/` | The interview |
+| `01-Project_Index/` | Projects, skills, certificates |
+| `02-Planning+Brainstorming/` | An inbox for postings, scored and queued |
+| `03-Building/` | One folder per job |
+| `04-Utilities/` | The script and its tests |
+| `05-Resume_Library/` | Base resumes, what you sent, the layout, a cheat sheet for application forms |
+| `06-Other/` | Links to live work |
+| `.agents/skills/` | The playbooks an AI follows: setup, apply, intake, tailor, scout, scan-projects |
 
-It's a floor, not a judge: it proves every line is sourced, not that the resume is good. You
-still read it before you send it.
+The numbered-folder idea is ICM: the folders are the process, and the files are the memory, so any
+AI can pick up where another left off.
 
-### The agent skills
+## Change the look
 
-| Skill | What it does |
-|---|---|
-| `setup` | The onboarding interview: fills `PROFILE.md`, inventories your projects, builds a first base resume |
-| `apply` | Job link → intake → fit score and constraint check → tailored, checked PDFs |
-| `intake` | Posting → normalized doc with a 1–5 fit score, evidence table, gaps and keywords |
-| `tailor` | Shortlisted posting → packet → PDFs |
-| `scout` | Tiered list of job boards and how to sweep them |
-| `scan-projects` | Your repos and project folders → project docs and bullets |
-
-They're plain Markdown in `.claude/skills/`, so any agent can follow them.
-
-## The folders
-
-The workspace uses ICM (folder structure as architecture): numbered folders are stages, each
-has a `CONTEXT.md` that says what goes in and what comes out, and the files themselves are the
-state, so any session can pick up cold.
-
-| Folder | Role |
-|---|---|
-| `00-Setup/` | The one-time interview script and its done-checklist |
-| `01-Project_Index/` | The source of truth: one doc per project, skills, and an honest credentials ledger |
-| `02-Planning+Brainstorming/` | The job INBOX: raw → normalized and scored → queue |
-| `03-Building/` | One packet per job |
-| `04-Utilities/` | `rp.py` and anything else you run twice |
-| `05-Resume_Library/` | Base resume lines, sent packets, the Typst templates, the application cheat sheet |
-| `06-Other/` | Portfolio sites and demos that back a resume |
-
-`CLAUDE.md` is the full map for agents. `START-HERE.md` is the full walkthrough for people.
-
-## Changing the look
-
-Colors, paper size (`us-letter` or `a4`) and type size go in a `style:` block in `PROFILE.md` or
-in one packet's `resume.yml`. The layout itself is `05-Resume_Library/templates/resume.typ`
-(about 120 lines of [Typst](https://typst.app)); edit it once and every later build follows.
-Inter is bundled under the SIL Open Font License, so PDFs look the same on every machine.
-
-## Requirements
-
-Python 3.9+ and `pip install -r requirements.txt`. The `typst` pip package bundles the compiler;
-a standalone `typst` CLI on your PATH is used instead if you have one. Windows, macOS and Linux.
+Set `style:` in `PROFILE.md` (or in one job's `resume.yml`): accent color, type size, `paper: a4`. The
+layout is one [Typst](https://typst.app) file, `05-Resume_Library/templates/resume.typ`. Spacing and
+type size adjust on their own to fit the page.
 
 ## License
 
-MIT. Inter font: SIL Open Font License 1.1 (`05-Resume_Library/templates/fonts/Inter-LICENSE.txt`).
+MIT. The bundled Inter font is under the SIL Open Font License
+(`05-Resume_Library/templates/fonts/Inter-LICENSE.txt`).

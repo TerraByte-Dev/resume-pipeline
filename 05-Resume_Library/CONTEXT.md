@@ -12,7 +12,7 @@
 ├── templates/
 │   ├── resume.typ           the resume layout (Typst)
 │   ├── cover.typ            the matching cover-letter layout
-│   ├── packet/              what `rp.py new` copies: resume.yml + cover.yml with comments
+│   ├── packet/              what `rp.py new` copies: posting.md, resume.yml, cover.yml
 │   └── fonts/               Inter, bundled so the PDF looks the same on every machine
 └── _Archive/                superseded files, kept
 ```
@@ -22,11 +22,15 @@
 `resume.yml` → `rp.py` resolves bullet ids against `PROFILE.md` and `01-Project_Index/` and
 checks them → a JSON file → `templates/resume.typ` → PDF. Typst compiles in well under a second,
 so build as often as you like. Install is one line from the repo root:
-`pip install -r requirements.txt`.
+`python -m pip install -r requirements.txt`.
 
 **Change the look once, here.** Colors, paper size and type size can be set per workspace
 (`style:` in `PROFILE.md`) or per packet (`style:` in `resume.yml`). Anything bigger is an edit
 to `templates/resume.typ`, and every resume built afterwards picks it up.
+
+**Fit is automatic.** A build uses the loosest spacing that fits the page budget, then tightens, then
+steps the type down to 9pt. After that it fails and asks you to cut. `fit: false` in `resume.yml`
+turns that off.
 
 ## Base role lines
 None ship; you build them. Three to five archetypes is a library, fifteen is a chore. Worth
@@ -45,6 +49,6 @@ client-facing line, and an adjacent-domain line. Build one with
 - Superseded files move to `_Archive/`, never deleted.
 
 ## Links
-- Floor plan → `../CLAUDE.md` · Packets are built in → `../03-Building/CONTEXT.md`
+- Floor plan → `../AGENTS.md` · Packets are built in → `../03-Building/CONTEXT.md`
 - Honest credential ledger → `../01-Project_Index/CREDENTIALS.md`
 - Complementary showcases → `../06-Other/CONTEXT.md`

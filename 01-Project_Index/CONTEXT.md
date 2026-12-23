@@ -68,7 +68,7 @@ from `## Rawdump` to `## Presentable`.
 - Nothing gets added here that you did not do. Research informs positioning; it never invents facts.
 
 ## Links
-- Floor plan → `../CLAUDE.md`
+- Floor plan → `../AGENTS.md`
 - Setup interview → `../00-Setup/INTERVIEW.md`
 - Next room → `../02-Planning+Brainstorming/CONTEXT.md`
 - Output store → `../05-Resume_Library/CONTEXT.md`

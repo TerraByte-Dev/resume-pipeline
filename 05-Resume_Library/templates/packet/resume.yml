@@ -1,9 +1,9 @@
 # ---------------------------------------------------------------------------
-# resume.yml: ONE job's resume. You (or your agent) only choose and order here.
-# Facts live upstream: PROFILE.md (roles + their bullets) and
-# 01-Project_Index/ (projects + their bullets). See them all with:
-#     python 04-Utilities/scripts/rp.py pool
-# Build + check:  python 04-Utilities/scripts/rp.py build <this folder>
+# resume.yml: ONE job's resume. You (or your AI) only choose and order here.
+# Facts live upstream: PROFILE.md (jobs + their bullets) and
+# 01-Project_Index/ (projects + their bullets). Ranked for this posting:
+#     python 04-Utilities/scripts/rp.py match <this folder>
+# Check + build:  python 04-Utilities/scripts/rp.py build <this folder>
 # ---------------------------------------------------------------------------
 target:
   company: "{{COMPANY}}"
@@ -12,35 +12,37 @@ target:
 # The line under your name. Mirror the posting's title if it's honest to.
 headline: "{{HEADLINE}}"
 
-# 2-3 sentences: what you build, the proof, the edge. Every number here must
-# already exist in a pool bullet, or the check fails.
+# 2-3 sentences for THIS posting: what you do, the proof, why it fits them.
 summary: >
   {{SUMMARY}}
 
-# Rows of skills, most relevant row first. Anything not in
-# 01-Project_Index/SKILLS.md gets a warning.
+# Rows of skills, the row they care about most first. Each item must be in
+# 01-Project_Index/SKILLS.md, spelled the same way.
 skills:
-  - label: Languages
-    items: ["{{LANGUAGE}}"]
+  - label: "{{SKILL_GROUP}}"
+    items: ["{{SKILL}}"]
 
-# Roles from PROFILE.md by id, newest first. Bullets are pool ids.
+# Jobs from PROFILE.md by id, newest first. Bullets are pool ids, best first.
 # To reword one for this job, keep where it came from:
 #   - from: some-bullet-id
-#     text: "Same fact, the posting's vocabulary. **Bold** the lead."
-# A reworded bullet may not add a number its source doesn't have.
+#     text: "**Same fact**, in the posting's vocabulary"
 experience:
   - role: "{{ROLE_ID}}"
     bullets:
       - "{{BULLET_ID}}"
 
-# Projects from 01-Project_Index by slug. `meta` overrides the tech line.
+# Projects from 01-Project_Index by slug. Use [] for none.
 projects:
   - project: "{{PROJECT_SLUG}}"
     bullets:
       - "{{BULLET_ID}}"
 
-education: profile        # "profile" pulls PROFILE.md's education list
+education: profile        # everything in PROFILE.md, or a list of lines from it
 credentials: []           # only names under "Held" in CREDENTIALS.md
+extras: []                # ids from PROFILE.md's `extras:` (languages, volunteering...)
 
-max_pages: 1
-# style: { accent: "#1d4ed8", paper: us-letter, size: 10 }   # or a4
+# Section order. Move up whatever proves the most for this job. Default:
+# order: [summary, skills, experience, projects, education, credentials, extras]
+
+max_pages: 1              # the type steps down to 9pt to fit; after that, cut
+# style: { accent: "#1d4ed8", paper: us-letter, size: 10 }   # or paper: a4

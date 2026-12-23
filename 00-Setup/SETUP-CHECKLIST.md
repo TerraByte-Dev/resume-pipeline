@@ -14,9 +14,8 @@
       they assume identity exists.
 - [ ] **`01-Project_Index/CREDENTIALS.md` exists and separates held from planned.** Held
       credentials carry an issuer and a date. Nothing planned is written as if held.
-- [ ] **At least one project doc exists in `01-Project_Index/`** — in `PresentableProjects/`
-      or `rawdump/` — **with a non-empty `impact:` line and at least one bullet.** One real
-      seed is the minimum the resume room can build from.
+- [ ] **The pool has something in it.** `rp.py pool` lists at least five bullets, from jobs, projects
+      or both. If there are project docs, each has a non-empty `impact:` line.
 - [ ] **`rp.py pool` lists your bullets with no errors** (no duplicate ids, every role in
       `PROFILE.md` has at least one bullet).
 - [ ] **`PROJECTS.md` indexes every project doc present** in `PresentableProjects/` and `rawdump/`
@@ -29,8 +28,6 @@
       by bullet. Every resume bullet traces to a project doc in `01-Project_Index/` or to a
       role in `PROFILE.md`'s `roles:`. Those two are the only sources. If a line is in
       neither, it doesn't get written. That is the rule the whole pipeline exists to enforce.
-- [ ] **The shipped fake seed example is deleted.** No sample project row, no sample project
-      file, nothing invented left anywhere in `01-Project_Index/`.
 
 ## SHOULD
 
@@ -51,10 +48,9 @@ Re-run the one phase that owns it. Do not restart the interview.
 |---|---|
 | `{{` tokens left, or `setup_complete` still false | `INTERVIEW.md` Phase 1, then the close |
 | `CREDENTIALS.md` missing, or planned written as held | Phase 5 |
-| No project doc, or no `impact:` seed anywhere | Phase 4 |
+| Fewer than five bullets in the pool | Phase 3, then 4 |
 | `PROJECTS.md` missing a row for a project doc | Phase 4 (indexing step only) |
 | A resume claim traceable to neither source | Phase 6 — add the missing doc in `01`, add the role to `PROFILE.md`'s `roles:`, or cut the line. Never invent the doc. |
-| Fake seed example still present | The close |
 
 Setup is done when every MUST passes. After that this room is finished: the loop starts at
 `../02-Planning+Brainstorming/` when a job appears, or `../01-Project_Index/` when you build

@@ -17,28 +17,42 @@ upstream in `../PROFILE.md` (roles) and `../01-Project_Index/` (projects), as bu
 ```
 
 ## Process
-1. **Open:** `python 04-Utilities/scripts/rp.py new "<Company>" "<Role>" [--base <line>]`.
-   It copies `05-Resume_Library/templates/packet/` (or a base line) and fills in the target.
-2. **Fill** `resume.yml` and `cover.yml`. See the pool with `rp.py pool [--tag x]`.
-3. **Build:** `rp.py build 03-Building/<packet>`. It checks first and renders only on PASS.
-4. **Fix** every FAIL in `out/check.md` by changing the packet (or the pool, if the fact is real
-   and simply missing), never by loosening the check.
-5. **Send** it yourself, then `rp.py send 03-Building/<packet>` to file it in
-   `05-Resume_Library/sent/`.
+1. **Open:** `python 04-Utilities/scripts/rp.py new "<Company>" "<Role>" --posting <file> [--base <line>]`.
+2. **Match:** `rp.py match <packet>` ranks your bullets for this posting and lists the gaps.
+3. **Fill** `resume.yml` and `cover.yml`.
+4. **Build:** `rp.py build <packet>`. It checks first and renders only if nothing fails.
+5. **Fix** what `out/check.md` lists by changing the packet, or the records if the fact is real and
+   simply missing. Never by loosening the check.
+6. **Read** the reworded pairs in `out/check.md`, then the PDF.
+7. **Send** it yourself, then `rp.py send <packet>` files it in `05-Resume_Library/sent/`.
 
-The `tailor` skill (`../.claude/skills/tailor/SKILL.md`) runs all of this for an agent.
+The `tailor` skill (`../.agents/skills/tailor/SKILL.md`) runs this for an agent.
 
-## What the check enforces
-| Rule | Why |
+## What the check catches
+| Stops the build | Example |
 |---|---|
-| Every bullet id exists in the pool | No line without a source |
-| A reworded bullet names `from: <id>` and adds no new number | Rewording for their vocabulary is fine; inflating "11 to 3" into "11 to 2" is not |
-| Every number in the summary and cover letter exists in the pool | The summary is where invented metrics usually sneak in |
-| Every credential is under **Held** in `CREDENTIALS.md` | "In progress" never prints as held |
-| No `{{TOKEN}}` survives | A leftover token typesets literally |
-| The resume fits its page budget (`max_pages`, default 1) | A padded second page reads worse than a tight first |
+| A bullet that isn't in your records, or sits under the wrong job | |
+| A number the source doesn't have, or has with another unit | "11 to 2" for "11 to 3"; "240x" for "240 ms"; "tripled" |
+| A tool, company or place the source doesn't name | "Kubernetes" in a bullet that never used it |
+| A skill that isn't in `SKILLS.md` | |
+| A certification that isn't **Held**, has expired, or says more than the ledger | |
+| A job title, degree or rank you haven't recorded | "Director" when no title says so |
+| A blank left unfilled, or more pages than `max_pages` | |
+| A PDF whose text doesn't read back complete and in order | |
 
-It also *reports* posting keyword coverage and any skill you list that `SKILLS.md` doesn't.
+| Asks you to look | |
+|---|---|
+| A reworded bullet using the posting's words where the record doesn't | "observability" for alert rules |
+| A bigger verb: led, owned, managed, architected | |
+| A must-have with no bullet behind it, or missing from the page | |
+| Stock phrases, a letter that would fit any company, a half-empty page | |
+
+**What it can't catch:** an exaggeration built from ordinary words. "Helped with" becoming "was
+central to" has no new number and no new name. So the report prints every reworded line under its
+original. Read them. You're the one who gets asked about it.
+
+If the check stops something that's true, the fix is upstream: add the fact to the bullet, or add
+the word to the bullet's `also:` list. An honest alternative job title goes in the role's `titles:`.
 
 ## The bullet formula
 **What you did · how you did it · what changed.** The middle clause is what stops a bullet
@@ -52,6 +66,6 @@ invented number every time. Put a number in only if you could defend it out loud
 - The PDF is a build output. Edit the yml and rebuild; never edit a PDF.
 
 ## Links
-- Floor plan → `../CLAUDE.md` · Prior room → `../02-Planning+Brainstorming/CONTEXT.md`
+- Floor plan → `../AGENTS.md` · Prior room → `../02-Planning+Brainstorming/CONTEXT.md`
 - The pool → `../01-Project_Index/CONTEXT.md` · Credentials → `../01-Project_Index/CREDENTIALS.md`
 - Output store → `../05-Resume_Library/CONTEXT.md`

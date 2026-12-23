@@ -1,0 +1,40 @@
+target:
+  company: "Initech Hotels"
+  role: "Food and Beverage Manager"
+
+headline: "Restaurant General Manager · Banquets, food cost, teams that stay"
+
+summary: >
+  General manager of a 110-seat restaurant with full P&L responsibility. Built a private-events
+  program out of a room that sat empty on weeknights, and brought food cost from 34% to 29% in a
+  year.
+
+skills:
+  - label: Money
+    items: [P&L, food cost, labor scheduling, inventory, vendor contracts]
+  - label: Service
+    items: [banquets, private events, front of house, food safety]
+  - label: People and systems
+    items: [hiring, training, retention, POS]
+
+experience:
+  - role: harvest
+    bullets:
+      - from: hv-events
+        text: "**Started a banquets and private-events program** in a room that sat empty on weeknights; it now books 6 to 8 events a month"
+      - hv-food
+      - from: hv-turnover
+        text: "**Cut turnover among line cooks by about half** through better scheduling: rosters out two weeks ahead, and a trainer beside each new cook for their first ten shifts"
+      - hv-health
+      - hv-pos
+  - role: corner
+    bullets:
+      - cs-bar
+      - cs-shift
+
+projects: []
+education: profile
+credentials: ["ServSafe Manager"]
+extras: [languages, volunteering]
+order: [summary, experience, skills, credentials, extras, education]
+max_pages: 1

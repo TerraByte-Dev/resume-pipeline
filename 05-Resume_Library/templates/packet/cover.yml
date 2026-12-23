@@ -1,21 +1,19 @@
 # ---------------------------------------------------------------------------
 # cover.yml: the letter that ships with this packet. Delete the file if the
-# application doesn't want one. Same honesty rule: every number in here must
-# already exist in a pool bullet.
+# application doesn't want one. Same rule: facts come from the pool.
 #
-# Four short paragraphs. A fifth means one of the four is doing another's job.
-#   1. Hook: one true, specific story matched to this role. Not a resume
-#      summary. Test: could it open a letter to any other company? Then rewrite.
-#   2. Core fit: your strongest project mapped onto their hardest requirement
-#      (the one they wrote most carefully). Name the mechanism, not the buzzword.
-#   3. Judgement: where you would NOT reach for the obvious tool here, and why.
-#      Ground it in their situation. This is the paragraph most letters skip.
-#   4. Close: what you'd want to be measuring 90 days in, then one line asking
-#      for a specific, small next step. Then stop.
+# Four short paragraphs, under 350 words, in your own voice.
+#   1. Hook: one true, specific story that fits this posting. Could it open a
+#      letter to another company? Then rewrite it.
+#   2. Core fit: your strongest work, set against the requirement they wrote
+#      most carefully. Say how it worked, not just that it did.
+#   3. Judgement: something you'd do differently here, or wouldn't reach for,
+#      and why. Or the gap they'll notice, and what covers it.
+#   4. Close: what you'd want to show 90 days in, then one small next step.
 # ---------------------------------------------------------------------------
 date: auto                # today's date, or type one: "March 3, 2027"
 recipient:
-  name: ""                # a real name if findable; never guess one
+  name: ""                # a real name if you found one; never guess
   team: "{{TEAM}}"
   company: "{{COMPANY}}"
   location: ""

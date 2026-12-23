@@ -1,0 +1,23 @@
+date: "December 19, 2026"
+recipient:
+  team: "Internal Tools"
+  company: "Globex Health"
+salutation: "Hello,"
+paragraphs:
+  - >
+    At Harbor Health Clinics, 180 people's shifts lived in one shared spreadsheet, and the front
+    desk kept a paper backup beside it. Your posting reads like the same
+    building with more doors.
+  - >
+    I sat with front-desk staff at three clinics before I wrote anything. Then I built the
+    scheduling tool in Django and shipped it in two-week rounds. I knew it had worked when the
+    paper backup stopped. Later I added per-clinic permissions and an audit log, because
+    "everyone can see everything" was fine in a spreadsheet and wrong in a clinic.
+  - >
+    You list React as a plus and I don't have it. For tools like these I'd start with plain
+    Django pages anyway: they're quick to change while the staff are still telling you what the
+    form should ask. I'd add a front-end framework when a screen earns it.
+  - >
+    Ninety days in, I'd want one spreadsheet gone for good and nobody asking for it back. Which
+    one hurts the most today? I'd be glad to talk it through.
+closing: "Thank you,"

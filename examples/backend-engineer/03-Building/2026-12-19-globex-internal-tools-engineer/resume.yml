@@ -1,0 +1,44 @@
+target:
+  company: "Globex Health"
+  role: "Internal Tools Engineer"
+
+headline: "Software Engineer · Internal tools for clinics"
+
+summary: >
+  Software engineer who replaces the spreadsheet everyone depends on with something they'd
+  rather use. Built scheduling and billing tools for a 12-clinic network in Python and Django,
+  by sitting with front-desk staff first and shipping in small rounds.
+
+skills:
+  - label: Building
+    items: [Python, Django, TypeScript, SQL, REST]
+  - label: With people
+    items: [user interviews, code review]
+  - label: Safe by default
+    items: [role-based access, Postgres, GitHub Actions, Docker]
+
+experience:
+  - role: northwind
+    bullets:
+      - nw-pg
+      - nw-mentor
+  - role: harbor
+    title: "Software Developer"
+    scope: "Internal tools for the staff of a 12-clinic network."
+    bullets:
+      - from: hb-sched
+        text: "**Replaced the shared spreadsheet 180 staff used for shifts** with a scheduling tool in Django and Postgres"
+      - from: hb-shadow
+        text: "**Did the user research in person**: sat with front-desk staff at three clinics before writing any code, then shipped in two-week rounds until they stopped keeping a paper backup"
+      - from: hb-access
+        text: "**Added role-based access per clinic and an audit log** to the internal tools, so staff see only their own site's records"
+      - hb-etl
+
+projects:
+  - project: ledgerline
+    bullets: [ll-core]
+
+education: profile
+credentials: ["AWS Certified Developer – Associate"]
+order: [summary, experience, projects, skills]
+max_pages: 1

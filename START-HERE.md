@@ -1,77 +1,64 @@
-# Start Here
+# Start here
 
-You just got a resume factory. Feed it the things you have actually built, hand it a job link,
-and it gives back a tailored resume and cover letter as PDFs in a few minutes. Every line on the
-page traces back to something you recorded and approved, and a checker refuses to build
-anything that doesn't. Setup is a one-time interview with your agent; after that it's one
-command per job.
+For the person whose resume this is. Three steps, and only the last one repeats.
 
-Want to see the output first? Look at `examples/jane-rivera/` (a fictional person, fully built).
+## 1. Install
 
----
-
-## 1. Install (one line)
-
-You need Python 3.9+. Then, from this folder:
+You need Python 3.9 or newer ([python.org](https://www.python.org/downloads/); on Windows, tick
+"Add python.exe to PATH"). In a terminal, in this folder:
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python 04-Utilities/scripts/rp.py status
 ```
 
-That installs PyYAML and Typst, the typesetter that makes the PDFs. There's no LaTeX and no
-separate install. (If you already have the `typst` command, the tool uses it.)
+On macOS and Linux it may be `python3`. If you'd rather not touch a terminal, open the folder in an
+AI that can run commands and say "install what this needs".
 
-Check it works by building the example:
+Want to see what comes out first? Open the PDFs in `examples/`.
+
+## 2. Get interviewed (once)
+
+**If your AI can open folders,** open this one and say *"Set me up."*
+
+**If you use a chat website,** run `python 04-Utilities/scripts/rp.py brief setup`, paste the contents
+of `brief-setup.md` into the chat, and answer the questions. Save its final message as `reply.md` in
+this folder and run `python 04-Utilities/scripts/rp.py accept setup reply.md`.
+
+Useful to have nearby: an old resume or your LinkedIn page, dates, certificates, and one or two
+paragraphs you've written, so letters can sound like you. "I have nothing written down" is fine.
+
+Be picky here. Everything later is only as good as these answers, and a number you can't defend
+will come up in an interview.
+
+## 3. Apply (every time)
+
+**In a folder AI:** *"Apply to this: <link or pasted posting>"*
+
+**In a chat:** save the posting as `job.txt`, then
 
 ```bash
-python 04-Utilities/scripts/rp.py build examples/jane-rivera/03-Building/2026-12-18-acme-robotics-backend-engineer
+python 04-Utilities/scripts/rp.py new "Company" "Job title" --posting job.txt
+python 04-Utilities/scripts/rp.py brief 03-Building/<the folder it made>
 ```
 
-(`python3` on macOS/Linux.) Two PDFs land in that packet's `out/` folder.
+Paste `brief.md` into the chat, save the answer as `reply.md`, and run `accept` with the same folder.
 
-## 2. Run setup
+Either way you end up with a folder in `03-Building/`, and in its `out/`:
 
-Open your coding agent **in this folder** and say:
+| File | |
+|---|---|
+| `..._Resume.pdf`, `..._CoverLetter.pdf` | What you send |
+| `resume.txt` | For "paste your resume here" boxes |
+| `check.md` | **Read this.** What they asked for and where you prove it, and every reworded line next to your original |
 
-- **Claude Code:** `/setup`
-- **Codex, Cursor, anything else:** *"Read START-HERE.md and follow .claude/skills/setup/SKILL.md."*
+Then read the PDF, top third first, and apply. `05-Resume_Library/00-APPLY-CHEATSHEET.md` has your
+answers to the questions every form asks.
 
-The interview takes 20–40 minutes. Have these ready if you have them:
+## If something goes wrong
 
-- Your current resume or LinkedIn profile
-- Your GitHub / GitLab handle
-- A rough list of things you've built: repos, freelance jobs, work projects, school projects,
-  the automation you wrote for your last team. Rough is fine.
-- Certifications you actually hold, and any you're only planning
-- The links you'd send a recruiter
-
-**"I have nothing written down" is a valid answer.** The interview pulls it out of you by asking.
-
-At the end you have `PROFILE.md` filled in, one file per project in `01-Project_Index/` (each with
-its resume bullets), and a first base resume built and checked.
-
-## 3. Apply
-
-- **Claude Code:** `/apply https://link-to-the-job`
-- **Other agents:** *"Follow .claude/skills/apply/SKILL.md for this posting: <link or pasted text>"*
-
-The agent saves the posting, scores your fit honestly against what you've done, flags anything
-below your comp floor or outside your constraints, then builds a packet in `03-Building/`:
-`resume.yml` (which of your bullets to use, in what order), `cover.yml`, and the PDFs. You read
-them, send them, and run `rp.py send <packet>` to file it.
-
----
-
-## Why it's built this way
-
-- **The pool.** Every resume bullet you have is written once, with an id, either under a role
-  in `PROFILE.md` or in a project doc in `01-Project_Index/`. A tailored resume is a *selection*
-  from that pool. Nothing gets retyped from memory, so nothing drifts.
-- **The checker.** `rp.py check` fails a build if a bullet isn't in the pool, a reworded bullet
-  adds a number its source doesn't have, the summary or letter cites a number that appears
-  nowhere, a certification isn't one you hold, or the resume runs past one page. It also tells
-  you which of the posting's keywords made it onto the page.
-- **Layout is a template.** `05-Resume_Library/templates/resume.typ` is the look. Change it once
-  and every resume after that changes with it.
-- **Folders are the state.** Anyone (you, or an agent six months from now) can open the folder
-  and pick up where things are. `CLAUDE.md` is the full map.
+- **"FAIL"** in the report means a line says something your records don't. If it's true, add it to your
+  records. If it isn't, that's the check doing its job.
+- **"Can't read the YAML"** names a file and a line. It's nearly always a colon inside text that isn't
+  in "quotes".
+- **Anything else:** paste the message to your AI. It has the instructions.
