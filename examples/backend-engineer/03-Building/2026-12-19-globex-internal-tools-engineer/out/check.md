@@ -9,6 +9,8 @@
 ## Notes
 - Posting terms on the page (must-have): 6 of 6.
 - Posting terms on the page (nice-have): 2 of 4.
+- Resume: 1 page, 10pt, last page 88% full.
+- Read the PDF's text back: every line is there, in order.
 
 ## What they asked for, and where you prove it
 | Posting term | | On your resume |
@@ -42,3 +44,8 @@ A script can't judge meaning. Read each pair.
 **harbor scope**
 - on record: Internal tools for a 12-clinic network.
 - on resume: Internal tools for the staff of a 12-clinic network.
+
+## Built
+- out/NathanReed_GlobexHealth_Resume.pdf
+- out/NathanReed_GlobexHealth_CoverLetter.pdf
+- out/resume.txt

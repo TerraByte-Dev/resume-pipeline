@@ -5,6 +5,8 @@
 ## Notes
 - Posting terms on the page (must-have): 6 of 6.
 - Posting terms on the page (nice-have): 3 of 4.
+- Resume: 1 page, 10pt, last page 91% full.
+- Read the PDF's text back: every line is there, in order.
 
 ## What they asked for, and where you prove it
 | Posting term | | On your resume |
@@ -30,3 +32,8 @@ A script can't judge meaning. Read each pair.
 **hv-turnover**
 - on record: Cut turnover among line cooks by about half by posting schedules two weeks out and pairing each new cook with a trainer for their first ten shifts
 - on resume: Cut turnover among line cooks by about half through better scheduling: rosters out two weeks ahead, and a trainer beside each new cook for their first ten shifts
+
+## Built
+- out/HannahMiller_InitechHotels_Resume.pdf
+- out/HannahMiller_InitechHotels_CoverLetter.pdf
+- out/resume.txt
