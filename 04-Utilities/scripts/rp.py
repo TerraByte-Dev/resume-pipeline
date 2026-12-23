@@ -299,7 +299,7 @@ def check_line(where: str, text: str, source: str, world: World, post: Posting, 
     allowed = " . ".join([source, *map(str, also)])
     missing, moved = claims.new_numbers(text, source)
     if missing:
-        rep.fail(f"{where}: {', '.join(missing)} is not in the source")
+        rep.fail(f"{where}: {', '.join(missing)} is not in the source. Use the recorded number or take it out")
     for m in moved:
         rep.warn(f"{where}: \"{m}...\" uses a number the source has, but about something else. Check it")
     names = claims.new_names(text, allowed, post.vocab)
@@ -422,13 +422,33 @@ def well_formed(r, rep: Report) -> dict:
     return r
 
 
+def shelve(r: dict, profile: dict) -> dict:
+    """Chat models file extras under projects, or wrap them like a job. The text comes from PROFILE.md
+    either way, so read the id and put it where it goes."""
+    if not isinstance(r, dict):
+        return r
+    ids = {str(x.get("id")) for x in profile.get("extras") or [] if isinstance(x, dict)}
+    found, r = [], dict(r)
+    for key in ("projects", "extras"):
+        rest = []
+        for x in r[key] if isinstance(r.get(key), list) else []:
+            hit = x if isinstance(x, str) else next((v for v in x.values() if isinstance(v, str) and v in ids), None) \
+                if isinstance(x, dict) else None
+            (found if hit in ids else rest).append(hit if hit in ids else x)
+        if isinstance(r.get(key), list):
+            r[key] = rest
+    if found:
+        r["extras"] = list(dict.fromkeys(found)) + (r.get("extras") if isinstance(r.get("extras"), list) else [])
+    return r
+
+
 def resolve(packet: Path, rep: Report):
     world = World(find_workspace(packet))
     profile, post = world.profile, Posting(packet)
     rpath = packet / "resume.yml"
     if not rpath.exists():
         sys.exit(f"{rpath} not found. Start a packet with `rp.py new`.")
-    r = well_formed(parse_yaml(read(rpath), str(rpath)), rep)
+    r = well_formed(shelve(parse_yaml(read(rpath), str(rpath)), profile), rep)
     style = {**(profile.get("style") or {}), **(r.get("style") or {})}
     target = r.get("target") or {}
     # The company you're writing to is always fair to name.
@@ -575,7 +595,7 @@ def resolve_cover(packet, resume, world, post, target, everywhere, rep):
         from_them = [m for m in missing if not claims.new_numbers(m, theirs)[0]]
         invented = [m for m in missing if m not in from_them]
         if invented:
-            rep.fail(f"cover paragraph {i}: {', '.join(invented)} is in neither your records nor the posting")
+            rep.fail(f"cover paragraph {i}: {', '.join(invented)} is in neither your records nor the posting. Use the recorded number or take it out")
         if from_them:
             rep.warn(f"cover paragraph {i}: {', '.join(from_them)} comes from the posting. "
                      "Make sure the sentence is about them, not you")
@@ -1060,11 +1080,12 @@ def cmd_brief(target: str, ws: Path) -> int:
     extras = [x for x in world.profile.get("extras") or [] if isinstance(x, dict)]
     if extras:
         L += ["## Extra sections you may include, by id, like `extras: [%s]`" % extras[0].get("id"), ""] + [f"- `{x.get('id')}` {x.get('heading')}: {flat(x.get('items'))}" for x in extras] + [""]
-    chk = packet / "out" / "check.md"
+    chk, retry = packet / "out" / "check.md", []
     if chk.exists() and "**FAIL**" in read(chk):
-        L += ["# Your last attempt failed these checks. Fix them.", "",
-              re.search(r"## Fix these\n(.*?)(?=\n## (?!Look)|\Z)", read(chk), re.S).group(1).strip(), "",
-              "The files as they stand:", "", "```yaml", read(packet / "resume.yml").strip(), "```", ""]
+        retry = ["", "# This is a second attempt", "",
+                 "Your files above failed. Change every line named here, then return both files whole.", "", "## Fix these",
+                 re.search(r"## Fix these\n(.*?)(?=\n## (?!Look)|\Z)", read(chk), re.S).group(1).strip(), ""]
+        L += ["# The last attempt, which failed", "", "```yaml", read(packet / "resume.yml").strip(), "```", ""]
         if (packet / "cover.yml").exists():
             L += ["```yaml", read(packet / "cover.yml").strip(), "```", ""]
     def shape(name):  # comments and settings only give a chat model something to trip on
@@ -1079,7 +1100,7 @@ def cmd_brief(target: str, ws: Path) -> int:
           "job, bullet or skill row you use, and write `[]` for a list you leave empty. A reworded bullet looks like this:", "",
           "```yaml", "      - from: the-bullet-id", '        text: "**The same fact**, in the posting\'s words"', "```", "",
           "resume.yml:", "", "```yaml", shape("resume.yml"), "order: [summary, skills, experience, projects, education, credentials, extras]",
-          "```", "", "cover.yml:", "", "```yaml", shape("cover.yml"), "```", "", REPLY]
+          "```", "", "cover.yml:", "", "```yaml", shape("cover.yml"), "```", "", REPLY, *retry]
     dest = packet / "brief.md"
     dest.write_text("\n".join(L), encoding="utf-8")
     print(f"Wrote {dest}\nIt leaves out your phone, email, address and pay. Paste it into any AI chat, save the answer as\n"
