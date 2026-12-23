@@ -54,6 +54,9 @@ python 04-Utilities/scripts/rp.py accept 03-Building/<packet> reply.md    # chec
 If the check finds a problem, run `brief` again: the new one includes what to fix. A job brief leaves
 out your phone, email, address and pay. The setup interview is about you, so it can't.
 
+Use the strongest model you have. We tried an 8-billion-parameter one on a plain CPU: it used
+real bullets and built a clean resume, but its letter needed rewriting by a person.
+
 ## What makes it personal
 
 - **Your evidence, ranked for this posting.** `rp.py match` lines your bullets up against what they

@@ -289,6 +289,15 @@ class AnyChat(Workspace):
         self.assertEqual(rp.Posting(self.packet).must, ["Python"])
         self.assertIn("4,000", rp.Posting(self.packet).raw)
 
+    def test_letter_that_denies_a_real_skill_is_flagged(self):
+        path = self.packet / "cover.yml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for text, flagged in (("I don't have experience with TypeScript or Kubernetes.", True), ("I don't have Kubernetes yet.", False)):
+            path.write_text(yaml.safe_dump({**data, "paragraphs": [text]}), encoding="utf-8")
+            rep = rp.Report()
+            rp.resolve(self.packet, rep)
+            self.assertEqual(any("says you lack TypeScript" in w for w in rep.warns), flagged, rep.warns)
+
     def test_extras_filed_in_the_wrong_place_still_land(self):
         profile = {"extras": [{"id": "languages"}, {"id": "volunteering"}]}
         got = rp.shelve({"projects": [{"project": "volunteering", "bullets": ["volunteering"]}, {"project": "real"}],

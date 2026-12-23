@@ -612,6 +612,12 @@ def resolve_cover(packet, resume, world, post, target, everywhere, rep):
             short = re.sub(r"\s*\(.*?\)", "", x["name"]).strip()
             if short and claims.has(short, para) and not re.search(r"in progress|expected|studying|working toward", para, re.I):
                 rep.fail(f"cover paragraph {i}: mentions {short}, which you don't hold yet")
+    for line in re.split(r"(?<=[.!?])\s+", whole):
+        denies = re.search(r"\b(?:don['’]t have|do not have|haven['’]t (?:used|worked)|not familiar|no experience|never (?:used|worked))\b(.*)", line, re.I)
+        have = [k for k in dict.fromkeys([*post.must, *post.nice, *world.skills]) if denies and claims.has(k, denies[1])
+                and (any(claims.has(k, x) for x in world.skills) or any(claims.has(k, flat([b["text"], b["also"]])) for b in world.bullets.values()))]
+        if have:
+            rep.warn(f"cover: says you lack {', '.join(have)}, but your records have it")
     stock = claims.cliches(whole)
     if stock:
         rep.warn(f"cover: stock phrase{'s' if len(stock) > 1 else ''}: {', '.join(stock)}. Say the specific thing instead")
