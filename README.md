@@ -57,6 +57,9 @@ out your phone, email, address and pay. The setup interview is about you, so it 
 Use the strongest model you have. We tried an 8-billion-parameter one on a plain CPU: it used
 real bullets and built a clean resume, but its letter needed rewriting by a person.
 
+Stuck? [Ask in the Discord](https://discord.gg/MXBYHMpWk8), and leave your phone number and work history out of the
+screenshot.
+
 ## What makes it personal
 
 - **Your evidence, ranked for this posting.** `rp.py match` lines your bullets up against what they
