@@ -42,18 +42,6 @@ them here once so future you (and any agent reading this file) can tell which is
 
 Resume-grade, story-ready. These are the projects a tailored resume draws from first.
 
-<!-- ⚠️ EXAMPLE — delete this entry after setup. It is invented; the doc it links to does not exist. -->
-
-### Ledgerline `[tooling]` `[shipped]` `[open-source]`
-Invoicing and time-tracking tool built for a two-person design studio that was reconciling hours
-by hand. Cut monthly invoicing from roughly four hours to under ten minutes and removed the
-copy-paste errors that came with it. Written by a fictional developer, for illustration only.
-[doc](./PresentableProjects/ledgerline.md) · [repo](https://github.com/janerivera/ledgerline) · [live](https://ledgerline.example.com)
-
-<!-- ⚠️ END EXAMPLE — everything above this line between the two markers goes away. -->
-
----
-
 _Your presentable entries go here._
 
 ---

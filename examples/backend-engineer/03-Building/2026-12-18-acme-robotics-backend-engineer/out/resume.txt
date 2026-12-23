@@ -1,0 +1,40 @@
+Nathan Reed
+Backend Engineer · Event pipelines and Postgres
+Denver, CO | (555) 010-0142 | nreed@example.com
+https://portfolio.example.com | https://git.example.com/nreed | https://example.com/in/nathan-reed
+
+SUMMARY
+Backend engineer who makes event pipelines boring: idempotent under replay, observable, and fast. At Northwind Freight I rebuilt carrier ingest so replayed events stop double-counting and cut tracking-page p95 from 1.8 s to 240 ms on Postgres.
+
+SKILLS
+Languages: Python, SQL, Go, TypeScript
+Data: Postgres, Kafka, Redis, materialized views
+Observability: Prometheus, Grafana
+Backend & infra: FastAPI, Django, Celery, AWS, Docker, Terraform
+
+EXPERIENCE
+Software Engineer II, Northwind Freight, Remote (Mar 2022 – Present)
+Backend for the shipment-tracking platform: Python services, Postgres, and the event pipeline behind 40 carrier integrations.
+- Made the carrier event pipeline idempotent under replay: workers keyed on a hash of each event, so reconnect bursts stopped double-counting; duplicate shipment events fell from about 3% to near zero
+- Cut p95 tracking-page latency from 1.8 s to 240 ms by moving status rollups into a materialized view refreshed on write, and adding two covering indexes
+- Wrote the observability and on-call playbook for the ingest path: runbooks and alert rules that took pages per week from 11 to 3 over two quarters
+- Mentored two junior engineers through their first production launches with paired design reviews
+
+Junior Developer, Harbor Health Clinics, Grand Junction, CO (Jul 2019 – Feb 2022)
+Internal tools for a 12-clinic network.
+- Automated the nightly claims export to the billing vendor, replacing a manual 2-hour task
+- Built the shift-scheduling tool (Django, Postgres) that replaced a shared spreadsheet for 180 staff
+
+PROJECTS
+queuewatch (Go, Postgres, Prometheus) https://git.example.com/nreed/queuewatch
+- Open-source Prometheus exporter for Postgres-backed job queues: reads queue depth and job age with one cheap catalog query per scrape, no triggers or schema changes
+- Used in production by 3 teams who found it through a conference lightning talk; 14 outside contributors
+
+tilecache (Rust, Redis) https://git.example.com/nreed/tilecache
+- Map-tile caching proxy in Rust with Redis: request coalescing so a cold tile is fetched once no matter how many clients ask
+
+EDUCATION
+B.S. Computer Science, State University, 2019
+
+CERTIFICATIONS
+AWS Certified Developer – Associate

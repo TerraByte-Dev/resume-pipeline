@@ -125,9 +125,8 @@ paragraph each, past tense, ending in the outcome. Nothing goes in a slot that i
 
 ## Which resume to attach
 
-- **If a tailored packet exists for this target** — attach `Resume_<Role>-<Company>.pdf`
-  **plus** `CoverLetter_<Company>.pdf`. Both live in this folder.
-- **Otherwise** — attach the base line closest to the role: `Resume_<Role>.pdf`. A cover letter
-  is optional; use the short-answer "Why" above if the form asks for one.
-- Before you attach anything, run the **Before you send** gate in `CONTEXT.md`: PDF current with
-  its `.md`, every credential on it held, filename readable by a stranger.
+- **If a tailored packet exists for this job**, attach the PDFs in its `out/` folder.
+- **Otherwise** build one. It takes minutes, and it's the point of this folder. If you truly can't,
+  attach the PDF of the closest base line in `base/<role>/out/`.
+- For "paste your resume" boxes, use `out/resume.txt`.
+- Run the **Before you send** list in `CONTEXT.md` first.

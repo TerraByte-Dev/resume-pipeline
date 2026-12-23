@@ -14,6 +14,7 @@ key_stack: []           # the tech overlap with SKILLS.md, as a list
 keywords:               # exact terms from the raw posting; rp.py check reports coverage
   must: []              # what they wrote as required
   nice: []              # what they wrote as a plus
+research: []            # filled in later by the tailor skill: { fact: "...", source: "https://..." }
 ---
 
 # <role> — <company>

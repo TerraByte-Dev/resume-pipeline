@@ -61,7 +61,7 @@ failed and you are repairing it, not starting over.
   `../01-Project_Index/`.
 
 ## Links
-- Floor plan and hard rules → `../CLAUDE.md`
+- Floor plan and hard rules → `../AGENTS.md`
 - Human entry point (install notes, first commands) → `../START-HERE.md`
 - The script → `INTERVIEW.md` · the gate → `SETUP-CHECKLIST.md`
 - Where the interview writes → `../PROFILE.md`, `../01-Project_Index/CONTEXT.md`,

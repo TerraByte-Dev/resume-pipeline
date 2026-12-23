@@ -2,10 +2,9 @@
 
 | Script | What it does |
 |---|---|
-| `rp.py` | The pipeline's one tool: `new`, `pool`, `check`, `build`, `send`. Run `python 04-Utilities/scripts/rp.py --help`. |
+| `rp.py` | The pipeline's one tool. `python 04-Utilities/scripts/rp.py --help` lists every command |
+| `claims.py` | The word and number comparison behind the check. Used by `rp.py` |
+| `refresh_examples.py` | Rebuilds the example packets and the pictures in the README |
 
-Needs `pip install -r requirements.txt` (PyYAML and the `typst` package, which bundles the
-compiler). A standalone `typst` CLI on PATH is used instead when present. Paths resolve from the
+Needs `python -m pip install -r requirements.txt` (PyYAML, typst, pypdf). Paths resolve from the
 script, so it runs from any folder.
-
-Add a helper here the second time you write the same throwaway script.

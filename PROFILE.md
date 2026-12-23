@@ -4,20 +4,14 @@
 ---
 
 ```yaml
-full_name: "{{FULL_NAME}}"
+full_name: "{{FULL_NAME}}"                  # exactly as it should print
 email: "{{EMAIL}}"
-phone: "{{PHONE}}"                          # or "" if you keep it off resumes
+phone: "{{PHONE}}"                          # or "" to leave it off resumes
 location: "{{CITY_STATE}}"
 work_mode: "{{WORK_MODE}}"                  # remote | hybrid | onsite | open
-linkedin: "{{LINKEDIN_URL}}"                # full URL — what you paste into an application form
-github: "{{GITHUB_URL}}"                    # full URL — same
-website: "{{PORTFOLIO_URL}}"                # full URL, or "" if you don't have one yet
-# The .tex letterhead wants the *handle*, not the URL — moderncv builds the URL itself, so a
-# full URL there renders as linkedin.com/in/https://linkedin.com/in/jane. Keep both forms:
-# the URL keys above go into application forms, the three below go into the resume letterhead.
-linkedin_handle: "{{LINKEDIN_HANDLE}}"      # e.g. jane-rivera
-github_handle: "{{GITHUB_HANDLE}}"          # e.g. janerivera
-portfolio_domain: "{{PORTFOLIO_DOMAIN}}"    # e.g. janerivera.dev — no scheme, no trailing slash
+linkedin: "{{LINKEDIN_URL}}"                # full links; "" for any you don't have
+github: "{{GITHUB_URL}}"
+website: "{{PORTFOLIO_URL}}"
 current_title: "{{CURRENT_TITLE}}"
 years_experience: "{{YEARS_EXPERIENCE}}"
 target_roles:                               # three to five; add or delete lines to match
@@ -33,7 +27,7 @@ needs_sponsorship: "{{NEEDS_SPONSORSHIP}}"  # yes | no
 willing_to_relocate: "{{WILLING_TO_RELOCATE}}"  # yes | no | for the right role
 education_line: "{{EDUCATION_LINE}}"        # one line, exactly as it should print (forms)
 setup_complete: false
-# style: { accent: "#1d4ed8", paper: us-letter }   # resume look; a4 outside North America
+# style: { accent: "#1d4ed8", paper: us-letter }   # resume look; paper: a4 outside North America
 
 # Printed in the resume's Education section. **bold** works.
 education:
@@ -43,6 +37,11 @@ education:
 # Newest first, one entry per role. Unpaid work, freelance, military service and
 # self-employment are all roles. Each bullet joins "the pool": give it a stable id
 # and never reuse an id. Leave a number out rather than round it up.
+#
+# Optional on a role:   titles: [..]  other honest names for the same title
+#                       tech: [..]    tools used there
+# Optional on a bullet: also: [..]    words you've confirmed are also true of it, so a
+#                                     tailored version may use them ("observability")
 roles:
   - id: "{{ROLE_ID_1}}"                     # short and stable, e.g. northwind
     employer: "{{EMPLOYER_1}}"
@@ -55,6 +54,13 @@ roles:
       - id: "{{ROLE_ID_1}}-{{WORD}}"
         tags: []                            # e.g. [backend, data] - rp.py pool --tag filters on these
         text: "**{{WHAT_YOU_BUILT}}** {{HOW}}; {{WHAT_CHANGED}}"
+
+# Anything else worth a section on some resumes: languages, volunteering, awards,
+# publications, memberships. A packet picks these by id. Leave as [] if none.
+extras: []
+#  - id: languages
+#    heading: Languages
+#    items: ["Spanish (conversational)"]
 ```
 
 ---
@@ -66,6 +72,13 @@ description's. Name what you build, who you build it for, and the thing you are 
 Each tailored resume adjusts the emphasis — this is the version everything else is a variation of.
 
 > {{POSITIONING_STATEMENT}}
+
+## Voice
+
+<!-- A paragraph or two you actually wrote: an email, a message, a post. Cover letters copy how it
+sounds, not what it says. Leave TODO if you'd rather not. -->
+
+> {{WRITING_SAMPLE}}
 
 ## Target roles
 
@@ -108,5 +121,5 @@ Credentials, clearances, tools, and client experience you do **not** have live i
 certification, a clearance, an employer, or a named client.
 
 Nothing goes on a resume from memory or from a job description's wish list. Every resume bullet
-traces to a project doc in `01-Project_Index/` or to a role in `PROFILE.md`'s work history. Those
-two are the only sources. If a line is in neither, it doesn't get written.
+traces to a project doc in `01-Project_Index/` or to a role above. If a line is in neither, it
+doesn't get written.

@@ -45,10 +45,10 @@ Link rot is the failure mode of this room. A free tier lapses, a domain expires,
 goes to sleep and never wakes — and the one link a recruiter clicked is the one that was
 broken. Check the wall on a schedule; quarterly is enough for most people. Once you have
 done that check twice the same way, write it up as a procedure in
-`../.claude/skills/` (as a new skill) so it stops living in your head.
+`../.agents/skills/` (as a new skill) so it stops living in your head.
 
 ## Links
-- Floor plan → `../CLAUDE.md`
+- Floor plan → `../AGENTS.md`
 - Project inventory → `../01-Project_Index/CONTEXT.md`
 - Resume library → `../05-Resume_Library/CONTEXT.md`
 - Recurring procedures → `../04-Utilities/CONTEXT.md`

@@ -1,0 +1,35 @@
+Nathan Reed
+Software Engineer · Internal tools for clinics
+Denver, CO | (555) 010-0142 | nreed@example.com
+https://portfolio.example.com | https://git.example.com/nreed | https://example.com/in/nathan-reed
+
+SUMMARY
+Software engineer who replaces the spreadsheet everyone depends on with something they'd rather use. Built scheduling and billing tools for a 12-clinic network in Python and Django, by sitting with front-desk staff first and shipping in small rounds.
+
+EXPERIENCE
+Software Engineer II, Northwind Freight, Remote (Mar 2022 – Present)
+Backend for the shipment-tracking platform: Python services, Postgres, and the event pipeline behind 40 carrier integrations.
+- Cut p95 tracking-page latency from 1.8 s to 240 ms by moving status rollups into a materialized view refreshed on write, and adding two covering indexes
+- Mentored two junior engineers through their first production launches with paired design reviews
+
+Software Developer, Harbor Health Clinics, Grand Junction, CO (Jul 2019 – Feb 2022)
+Internal tools for the staff of a 12-clinic network.
+- Replaced the shared spreadsheet 180 staff used for shifts with a scheduling tool in Django and Postgres
+- Did the user research in person: sat with front-desk staff at three clinics before writing any code, then shipped in two-week rounds until they stopped keeping a paper backup
+- Added role-based access per clinic and an audit log to the internal tools, so staff see only their own site's records
+- Automated the nightly claims export to the billing vendor, replacing a manual 2-hour task
+
+PROJECTS
+Ledgerline (Python, FastAPI, Postgres) https://git.example.com/nreed/ledgerline
+- Invoicing and time tracking for a two-person design studio: FastAPI and Postgres, with invoices generated from tracked hours; cut month-end invoicing from about 4 hours to 10 minutes
+
+SKILLS
+Building: Python, Django, TypeScript, SQL, REST
+With people: user interviews, code review
+Safe by default: role-based access, Postgres, GitHub Actions, Docker
+
+EDUCATION
+B.S. Computer Science, State University, 2019
+
+CERTIFICATIONS
+AWS Certified Developer – Associate

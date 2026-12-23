@@ -31,6 +31,7 @@ impact: ""                 # TODO: 1-line resume bullet seed — fill this first
 bullets:                   # resume-ready lines; they join "the pool" (rp.py pool)
   - id: project-slug-core  # stable, unique across the whole workspace
     tags: []               # e.g. [backend, ai] - what kind of job this bullet sells to
+    also: []               # posting words you've confirmed are true of this work too
     text: ""               # **What you built** how it works; what changed. No number you can't defend.
 ---
 

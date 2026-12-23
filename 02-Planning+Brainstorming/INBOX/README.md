@@ -2,7 +2,7 @@
 
 > The structured front door to the resume pipeline. A posting appears → it lands here →
 > your agent normalizes and scores it → the strong ones graduate into a `02` plan → `03` build →
-> `05` resume. Boards worth hunting are listed in `../../.claude/skills/scout/SKILL.md`.
+> `05` resume. Boards worth hunting are listed in `../../.agents/skills/scout/SKILL.md`.
 
 ---
 
@@ -28,7 +28,7 @@ That is the whole design: zero ceremony on your side, so the convention can't dr
 ## 🤖 What the agent does on intake
 
 The deterministic runbook — read → dedup → normalize → fit-score → map evidence → update the
-queue → report — lives in `../../.claude/skills/intake/SKILL.md`, along with the
+queue → report — lives in `../../.agents/skills/intake/SKILL.md`, along with the
 canonical filename it enforces. Run that procedure, not memory.
 
 ---
@@ -65,16 +65,15 @@ inbox → shortlisted → planning → applied → screen → (offer | passed)
 ## 🔗 How it plugs into the pipeline
 
 ```
-.claude/skills/scout   →   INBOX/0-raw   →   INBOX/1-normalized (+ _QUEUE)   →   02 plan   →   03 build   →   05 resume
-  scout-job-boards.md          (you dump)        (agent normalizes + scores)      (free-form)    (draft .md)   (compiled PDF)
+scout skill  →  0-raw/  →  1-normalized/ + _QUEUE  →  03-Building/<packet>  →  PDFs  →  05/sent/
+(find jobs)     (you dump)   (agent scores fit)         (agent tailors)        (you read and send)
 ```
 
 - **Research positions; it never invents.** Every resume bullet traces to a project doc in
-  `01-Project_Index/` or to a role in `PROFILE.md`'s work history. Those two are the only
+  `01-Project_Index/` or to a role in `PROFILE.md`. Those two are the only
   sources. If a line is in neither, it doesn't get written.
-- A shortlisted job becomes a free-form plan in the open `02` room next door
-  (`../<company>-<role>.md`), which then hands off to `03-Building/`.
+- A shortlisted job goes straight to `03-Building/` with `rp.py new ... --posting <the normalized doc>`.
 
-*Board sources → `../../.claude/skills/scout/SKILL.md`. Intake runbook →
-`../../.claude/skills/intake/SKILL.md`.
+*Board sources → `../../.agents/skills/scout/SKILL.md`. Intake runbook →
+`../../.agents/skills/intake/SKILL.md`.
 Comp floor and location constraints → `../../PROFILE.md`.*
