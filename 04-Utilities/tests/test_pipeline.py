@@ -289,6 +289,30 @@ class AnyChat(Workspace):
         self.assertEqual(rp.Posting(self.packet).must, ["Python"])
         self.assertIn("4,000", rp.Posting(self.packet).raw)
 
+    def test_years_of_experience_come_from_the_job_dates(self):
+        path = self.packet / "resume.yml"
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for text, ok in (("Engineer with 7 years of experience.", True), ("Engineer with 25 years of experience.", False),
+                         ("Cut costs over 7 years.", False)):
+            path.write_text(yaml.safe_dump({**data, "summary": text}), encoding="utf-8")
+            rep = rp.Report()
+            rp.resolve(self.packet, rep)
+            self.assertEqual(not [f for f in rep.fails if f.startswith("summary")], ok, text)
+
+    def test_any_shape_an_ai_writes_gets_an_answer_not_a_crash(self):
+        path, cover = self.packet / "resume.yml", self.packet / "cover.yml"
+        good, letter = (yaml.safe_load(p.read_text(encoding="utf-8")) for p in (path, cover))
+        junk = [None, "text", 7, ["x"], [None], [7], {"a": 1}, [{"a": 1}], [{"project": "x", "bullets": ["y"]}],
+                [{"role": ["x"], "bullets": 3}], [{"project": "queuewatch", "bullets": [{"from": ["q"], "text": "t"}]}],
+                [{"label": "L", "items": "Python"}]]
+        for file, data in ((path, good), (cover, letter)):
+            for key in data:
+                for bad in junk:
+                    file.write_text(yaml.safe_dump({**data, key: bad}), encoding="utf-8")
+                    with self.subTest(key=key, value=bad), redirect_stdout(io.StringIO()):
+                        rp.cmd_check(self.packet, render_pdfs=False)
+            file.write_text(yaml.safe_dump(data), encoding="utf-8")
+
     def test_setup_reply_with_fences_inside_a_file(self):
         want = {n: (self.ws / n).read_text(encoding="utf-8") for n in (
             "PROFILE.md", "01-Project_Index/SKILLS.md", "01-Project_Index/PresentableProjects/ledgerline.md")}

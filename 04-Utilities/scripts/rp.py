@@ -274,6 +274,25 @@ class Posting:
 
 
 # --------------------------------------------------------------------------- resolve + check
+# Words a Title Case headline capitalizes that aren't the name of anything.
+HEADLINE_WORDS = "experience experienced expertise proven background focus focused specialist professional skilled results building"
+
+
+def career_years(where: str, text: str, world: World, rep: Report, source: str) -> str:
+    """'9 years of experience' is in nobody's bullets, but the job dates can back it. Returns the text without it."""
+    starts = [m for m in (re.match(r"(\d{4})(?:-(\d{1,2}))?", str(r.get("start") or "")) for r in world.roles.values()) if m]
+    if not starts:
+        return text
+    y, m = min((int(x[1]), int(x[2] or 1)) for x in starts)
+    span = (dt.date.today().year * 12 + dt.date.today().month - y * 12 - m) / 12
+    for hit in re.finditer(r"\b(\w+)\+?[\s-]years?\b(?=\s+(?:of|in|as|running|working|leading|managing|building)\b)", text, re.I):
+        n = claims.quantities(hit[0])
+        if n and n[0]["value"] <= span and claims.new_numbers(hit[0], source)[0]:
+            rep.warn(f"{where}: \"{hit[0]}\" fits your job dates overall. Check it's true of what the sentence says")
+            text = text.replace(hit[0], "", 1)
+    return text
+
+
 def check_line(where: str, text: str, source: str, world: World, post: Posting, rep: Report,
                also=(), rank_from: str = ""):
     """A line written for this job, against the record it says it came from."""
@@ -305,7 +324,7 @@ def resolve_bullet(item, owner: str, world: World, post: Posting, rep: Report, w
     if isinstance(item, str):
         src = item
     elif isinstance(item, dict) and item.get("text"):
-        src = item.get("from")
+        src = str(item.get("from") or "")
         if not src:
             rep.fail(f"{where}: a written bullet needs `from: <pool id>`: \"{str(item['text'])[:60]}\"")
             return None
@@ -364,13 +383,51 @@ def person_block(profile: dict, headline) -> dict:
             "location": get("location"), "email": get("email"), "phone": get("phone"), "links": links}
 
 
+def well_formed(r, rep: Report) -> dict:
+    """An AI wrote this file, so expect any shape. Keep what's readable; say plainly what isn't."""
+    if not isinstance(r, dict):
+        sys.exit("resume.yml should be a list of `name: value` settings. Compare it with 05-Resume_Library/templates/packet/resume.yml")
+    r = dict(r)
+
+    def rows(key, kind, like, group=None):
+        v = r.get(key)
+        v = v if isinstance(v, list) else [] if v in (None, "", "none") else [v]
+        good = [x for x in v if isinstance(x, kind) and (not group or isinstance(x.get(group), (list, str, type(None))))]
+        if len(good) != len(v):
+            rep.fail(f"{key}: can't read part of this list. Write it like `{like}`")
+        if group:
+            good = [{**x, group: [x[group]] if isinstance(x.get(group), str) else x.get(group) or []} for x in good]
+        r[key] = good
+
+    rows("skills", dict, 'skills: [{label: "Data", items: [Postgres, Redis]}]', "items")
+    rows("experience", dict, "experience: [{role: role-id, bullets: [bullet-id]}]", "bullets")
+    rows("projects", dict, "projects: [{project: project-slug, bullets: [bullet-id]}]", "bullets")
+    rows("credentials", str, 'credentials: ["Name as written in CREDENTIALS.md"]')
+    rows("extras", str, "extras: [extra-id]")
+    rows("order", str, "order: [summary, skills, experience]")
+    if r.get("education", "profile") != "profile":
+        rows("education", str, "education: profile")
+    for key in ("target", "style"):
+        if not isinstance(r.get(key) or {}, dict):
+            rep.fail(f"{key}: should be a group of settings, like in the template")
+            r[key] = {}
+    for e in r["experience"] + r["projects"]:
+        for key in ("role", "project"):
+            if key in e:
+                e[key] = str(e[key])
+    if not str(r.get("max_pages") or 1).isdigit():
+        rep.fail("max_pages: should be a number")
+        r["max_pages"] = 1
+    return r
+
+
 def resolve(packet: Path, rep: Report):
     world = World(find_workspace(packet))
     profile, post = world.profile, Posting(packet)
     rpath = packet / "resume.yml"
     if not rpath.exists():
         sys.exit(f"{rpath} not found. Start a packet with `rp.py new`.")
-    r = parse_yaml(read(rpath), str(rpath))
+    r = well_formed(parse_yaml(read(rpath), str(rpath)), rep)
     style = {**(profile.get("style") or {}), **(r.get("style") or {})}
     target = r.get("target") or {}
     # The company you're writing to is always fair to name.
@@ -384,7 +441,8 @@ def resolve(packet: Path, rep: Report):
     for where, text in (("headline", str(r.get("headline") or "")), ("summary", str(r.get("summary") or ""))):
         text = " ".join(text.split())
         if text and not TOKEN_RE.search(text):
-            check_line(where, text, everywhere, world, post, rep)
+            check_line(where, career_years(where, text, world, rep, everywhere), everywhere, world, post, rep,
+                       [HEADLINE_WORDS] if where == "headline" else [])
             rank = claims.new_rank(text, titles)
             if rank:
                 rep.fail(f"{where}: says \"{', '.join(rank)}\", which none of your recorded titles do")
@@ -493,7 +551,12 @@ def resolve_cover(packet, resume, world, post, target, everywhere, rep):
     if not cpath.exists():
         return None
     c = parse_yaml(read(cpath), str(cpath))
-    paras = [" ".join(str(p).split()) for p in c.get("paragraphs") or []]
+    if not isinstance(c, dict):
+        sys.exit("cover.yml should be a list of `name: value` settings, like 05-Resume_Library/templates/packet/cover.yml")
+    paras = c.get("paragraphs") or []
+    paras = [" ".join(str(p).split()) for p in (re.split(r"\n\s*\n", paras) if isinstance(paras, str) else paras if isinstance(paras, list) else [paras])]
+    if not isinstance(c.get("recipient") or {}, dict):
+        c["recipient"] = {"name": str(c["recipient"])}
     if not paras:
         return None
     date = c.get("date") or "auto"
@@ -506,6 +569,7 @@ def resolve_cover(packet, resume, world, post, target, everywhere, rep):
         if TOKEN_RE.search(para):
             continue
         plain = re.sub(r"\b(?:30|60|90|thirty|sixty|ninety)[\s-]days?\b", "", para, flags=re.I)
+        plain = career_years(f"cover paragraph {i}", plain, world, rep, everywhere)
         missing, _ = claims.new_numbers(plain, everywhere)
         from_them = [m for m in missing if not claims.new_numbers(m, theirs)[0]]
         invented = [m for m in missing if m not in from_them]
@@ -575,6 +639,8 @@ def evidence(lines: list[dict], out: dict, post: Posting, world: World, rep: Rep
                 where = "mentioned, no bullet"
             elif spare:
                 where = f"not on the page, but you can back it: {', '.join(spare)}"
+            elif any(claims.has(w, flat(x)) for x in world.profile.get("extras") or []):
+                where = "not on the page, but you can back it: `extras:` in PROFILE.md"
             elif any(claims.has(w, x) for x in world.skills):
                 where = "not on the page, but you can back it: SKILLS.md"
             else:
@@ -992,7 +1058,7 @@ def cmd_brief(target: str, ws: Path) -> int:
           "## Certifications you may list", "", ", ".join(h["name"] for h in world.held) or "none", ""]
     extras = [x for x in world.profile.get("extras") or [] if isinstance(x, dict)]
     if extras:
-        L += ["## Extra sections you may include, by id", ""] + [f"- `{x.get('id')}` {x.get('heading')}: {flat(x.get('items'))}" for x in extras] + [""]
+        L += ["## Extra sections you may include, by id, like `extras: [%s]`" % extras[0].get("id"), ""] + [f"- `{x.get('id')}` {x.get('heading')}: {flat(x.get('items'))}" for x in extras] + [""]
     chk = packet / "out" / "check.md"
     if chk.exists() and "**FAIL**" in read(chk):
         L += ["# Your last attempt failed these checks. Fix them.", "",
@@ -1004,6 +1070,8 @@ def cmd_brief(target: str, ws: Path) -> int:
         text = re.sub(r"(?m)^#.*\n|[ \t]+#.*$", "", read(TEMPLATES / "packet" / name) + "\n")
         text = re.sub(r"(?ms)^(?:target:\n(?:[ ]+.*?\n)+|(?:max_pages|date):.*?\n)", "", text)
         text = text.replace('"{{COMPANY}}"', quote(tgt.get("company") or ""))
+        if not world.projects:
+            text = re.sub(r"(?ms)^projects:.*?(?=^\w)", "projects: []\n", text)
         return re.sub(r"\n{2,}", "\n", text).strip()
 
     L += ["# What to return", "", "`resume.yml` and `cover.yml`, in these shapes. Replace every `{{...}}`. Repeat a block for each "

@@ -39,7 +39,7 @@ projects:
 
 education: profile        # everything in PROFILE.md, or a list of lines from it
 credentials: []           # only names under "Held" in CREDENTIALS.md
-extras: []                # ids from PROFILE.md's `extras:` (languages, volunteering...)
+extras: []                # ids from PROFILE.md's `extras:`, like [languages]
 
 # Section order. Move up whatever proves the most for this job. Default:
 # order: [summary, skills, experience, projects, education, credentials, extras]
