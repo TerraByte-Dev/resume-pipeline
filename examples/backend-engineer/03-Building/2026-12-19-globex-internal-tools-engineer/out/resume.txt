@@ -1,7 +1,7 @@
-Sample Candidate
+Nathan Reed
 Software Engineer · Internal tools for clinics
-Denver, CO | (555) 010-0142 | sample.candidate@example.com
-https://portfolio.example.com | https://git.example.com/candidate | https://example.com/in/candidate
+Denver, CO | (555) 010-0142 | nreed@example.com
+https://portfolio.example.com | https://git.example.com/nreed | https://example.com/in/nathan-reed
 
 SUMMARY
 Software engineer who replaces the spreadsheet everyone depends on with something they'd rather use. Built scheduling and billing tools for a 12-clinic network in Python and Django, by sitting with front-desk staff first and shipping in small rounds.
@@ -20,7 +20,7 @@ Internal tools for the staff of a 12-clinic network.
 - Automated the nightly claims export to the billing vendor, replacing a manual 2-hour task
 
 PROJECTS
-Ledgerline (Python, FastAPI, Postgres) https://git.example.com/candidate/ledgerline
+Ledgerline (Python, FastAPI, Postgres) https://git.example.com/nreed/ledgerline
 - Invoicing and time tracking for a two-person design studio: FastAPI and Postgres, with invoices generated from tracked hours; cut month-end invoicing from about 4 hours to 10 minutes
 
 SKILLS

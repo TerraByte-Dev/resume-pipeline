@@ -14,7 +14,7 @@
 date: auto                # today's date, or type one: "March 3, 2027"
 recipient:
   name: ""                # a real name if you found one; never guess
-  team: "{{TEAM}}"
+  team: ""                # the team, if the posting names it
   company: "{{COMPANY}}"
   location: ""
 salutation: "Dear hiring team,"     # or a real name, if you found one

@@ -44,6 +44,7 @@ The `tailor` skill (`../.agents/skills/tailor/SKILL.md`) runs this for an agent.
 |---|---|
 | A reworded bullet using the posting's words where the record doesn't | "observability" for alert rules |
 | A bigger verb: led, owned, managed, architected | |
+| Years of experience, counted from your job dates | "7 years of experience" |
 | A must-have with no bullet behind it, or missing from the page | |
 | Stock phrases, a letter that would fit any company, a half-empty page | |
 

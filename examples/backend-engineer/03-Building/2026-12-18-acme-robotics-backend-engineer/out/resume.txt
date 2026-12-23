@@ -1,7 +1,7 @@
-Sample Candidate
+Nathan Reed
 Backend Engineer · Event pipelines and Postgres
-Denver, CO | (555) 010-0142 | sample.candidate@example.com
-https://portfolio.example.com | https://git.example.com/candidate | https://example.com/in/candidate
+Denver, CO | (555) 010-0142 | nreed@example.com
+https://portfolio.example.com | https://git.example.com/nreed | https://example.com/in/nathan-reed
 
 SUMMARY
 Backend engineer who makes event pipelines boring: idempotent under replay, observable, and fast. At Northwind Freight I rebuilt carrier ingest so replayed events stop double-counting and cut tracking-page p95 from 1.8 s to 240 ms on Postgres.
@@ -26,11 +26,11 @@ Internal tools for a 12-clinic network.
 - Built the shift-scheduling tool (Django, Postgres) that replaced a shared spreadsheet for 180 staff
 
 PROJECTS
-queuewatch (Go, Postgres, Prometheus) https://git.example.com/candidate/queuewatch
+queuewatch (Go, Postgres, Prometheus) https://git.example.com/nreed/queuewatch
 - Open-source Prometheus exporter for Postgres-backed job queues: reads queue depth and job age with one cheap catalog query per scrape, no triggers or schema changes
 - Used in production by 3 teams who found it through a conference lightning talk; 14 outside contributors
 
-tilecache (Rust, Redis) https://git.example.com/candidate/tilecache
+tilecache (Rust, Redis) https://git.example.com/nreed/tilecache
 - Map-tile caching proxy in Rust with Redis: request coalescing so a cold tile is fetched once no matter how many clients ask
 
 EDUCATION

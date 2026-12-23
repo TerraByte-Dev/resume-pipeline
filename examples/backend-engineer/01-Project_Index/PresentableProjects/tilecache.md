@@ -6,7 +6,7 @@ category: infra
 role: "Solo developer"
 tech: [Rust, Redis]
 started: 2024-02
-repo: https://git.example.com/candidate/tilecache
+repo: https://git.example.com/nreed/tilecache
 private: false
 tags: [maps, caching]
 impact: "Caching proxy for map tiles, weekend project."

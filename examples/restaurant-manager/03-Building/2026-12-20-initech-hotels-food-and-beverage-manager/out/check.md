@@ -34,6 +34,6 @@ A script can't judge meaning. Read each pair.
 - on resume: Cut turnover among line cooks by about half through better scheduling: rosters out two weeks ahead, and a trainer beside each new cook for their first ten shifts
 
 ## Built
-- out/SampleCandidate_InitechHotels_Resume.pdf
-- out/SampleCandidate_InitechHotels_CoverLetter.pdf
+- out/HannahMiller_InitechHotels_Resume.pdf
+- out/HannahMiller_InitechHotels_CoverLetter.pdf
 - out/resume.txt

@@ -1,12 +1,12 @@
 # Profile (fictional example)
 
 ```yaml
-full_name: "Sample Candidate"
-email: "sample.candidate@example.com"
+full_name: "Hannah Miller"
+email: "hmiller@example.com"
 phone: "(555) 010-0177"
 location: "Columbus, OH"
 work_mode: "onsite"
-linkedin: "https://example.com/in/candidate"
+linkedin: "https://example.com/in/hannah-miller"
 github: ""
 website: ""
 current_title: "Restaurant General Manager"

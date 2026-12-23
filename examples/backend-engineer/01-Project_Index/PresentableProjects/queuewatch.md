@@ -6,7 +6,7 @@ category: tooling
 role: "Author and maintainer"
 tech: [Go, Postgres, Prometheus]
 started: 2023-09
-repo: https://git.example.com/candidate/queuewatch
+repo: https://git.example.com/nreed/queuewatch
 live: ""
 private: false
 tags: [observability, postgres, open-source]

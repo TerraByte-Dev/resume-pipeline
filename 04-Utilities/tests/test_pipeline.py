@@ -218,11 +218,11 @@ class Building(Workspace):
             self.assertEqual(len(list((self.packet / "out").glob("*.pdf"))), 2)
 
     def test_accents_a4_and_special_characters(self):
-        self.profile('full_name: "Sample Candidate"', 'full_name: "Zoë Ångström-Núñez"')
+        self.profile('full_name: "Nathan Reed"', 'full_name: "Façade Ñandú-Café"')
         self.edit("resume.yml", lambda d: d.update(style={"paper": "a4"}, headline="Backend Engineer *#$_@ <b>"))
         code, out = self.run_check(build=True)
         self.assertEqual(code, 0, out)
-        self.assertIn("ZoeAngstromNunez_AcmeRobotics_Resume.pdf", out)
+        self.assertIn("FacadeNanduCafe_AcmeRobotics_Resume.pdf", out)
 
     def test_long_resume_shrinks_then_fails_and_leaves_no_stale_pdf(self):
         self.run_check(build=True)
@@ -269,7 +269,7 @@ class AnyChat(Workspace):
     def test_brief_keeps_private_things_out(self):
         self.brief(str(self.packet))
         text = (self.packet / "brief.md").read_text(encoding="utf-8")
-        for private in ("555", "sample.candidate@", "$135k", "Denver", "Sample Candidate"):
+        for private in ("555", "nreed@", "$135k", "Denver", "Nathan Reed"):
             self.assertNotIn(private, text)
         for needed in ("nw-ingest", "4,000", "Postgres", "FILE: resume.yml", "lying"):
             self.assertIn(needed, text)

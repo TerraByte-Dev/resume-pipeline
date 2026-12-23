@@ -345,7 +345,8 @@ def resolve_bullet(item, owner: str, world: World, post: Posting, rep: Report, w
     text = " ".join(str(item["text"]).split())
     source = b["text"]
     check_line(f"{where} ({src})", text, source, world, post, rep, [world.owner_text[owner], *b["also"]])
-    rep.reworded.append((src, b["text"], text))
+    if not same(text, b["text"]):
+        rep.reworded.append((src, b["text"], text))
     return {"id": src, "text": text, "tech": tech, "at": at, "also": b["also"]}
 
 
@@ -1046,7 +1047,7 @@ def cmd_brief(target: str, ws: Path) -> int:
         if r.get("titles"):
             L += [f"Titles you may use: {', '.join([str(r.get('title')), *map(str, r['titles'])])}"]
         L += [f"Scope: {r.get('scope')}"] if r.get("scope") else []
-        L += [f"- `{b['id']}` {b['text']}" + (f" (also true of this: {', '.join(map(str, b['also']))})" if b["also"] else "")
+        L += [f"- `{b['id']}` {b['text']}" + (f"\n  - other honest words for it, only for rewording: {', '.join(map(str, b['also']))}" if b["also"] else "")
               for _, b, _h in owners.get(rid, [])] + [""]
     if world.projects:
         L += ["## Projects", ""]

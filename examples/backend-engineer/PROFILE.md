@@ -4,13 +4,13 @@ To see your own name on the examples, change `full_name` below and run
 `python 04-Utilities/scripts/refresh_examples.py` from the repo root.
 
 ```yaml
-full_name: "Sample Candidate"
-email: "sample.candidate@example.com"
+full_name: "Nathan Reed"
+email: "nreed@example.com"
 phone: "(555) 010-0142"
 location: "Denver, CO"
 work_mode: "remote"
-linkedin: "https://example.com/in/candidate"
-github: "https://git.example.com/candidate"
+linkedin: "https://example.com/in/nathan-reed"
+github: "https://git.example.com/nreed"
 website: "https://portfolio.example.com"
 portfolio_domain: "portfolio.example.com"
 current_title: "Backend Engineer"

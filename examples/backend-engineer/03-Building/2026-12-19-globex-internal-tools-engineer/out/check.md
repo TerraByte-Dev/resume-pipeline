@@ -46,6 +46,6 @@ A script can't judge meaning. Read each pair.
 - on resume: Internal tools for the staff of a 12-clinic network.
 
 ## Built
-- out/SampleCandidate_GlobexHealth_Resume.pdf
-- out/SampleCandidate_GlobexHealth_CoverLetter.pdf
+- out/NathanReed_GlobexHealth_Resume.pdf
+- out/NathanReed_GlobexHealth_CoverLetter.pdf
 - out/resume.txt

@@ -34,6 +34,6 @@ A script can't judge meaning. Read each pair.
 - on resume: Wrote the observability and on-call playbook for the ingest path: runbooks and alert rules that took pages per week from 11 to 3 over two quarters
 
 ## Built
-- out/SampleCandidate_AcmeRobotics_Resume.pdf
-- out/SampleCandidate_AcmeRobotics_CoverLetter.pdf
+- out/NathanReed_AcmeRobotics_Resume.pdf
+- out/NathanReed_AcmeRobotics_CoverLetter.pdf
 - out/resume.txt

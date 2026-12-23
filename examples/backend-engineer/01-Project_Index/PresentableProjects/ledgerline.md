@@ -6,7 +6,7 @@ category: tooling
 role: "Solo developer"
 tech: [Python, FastAPI, Postgres]
 started: 2021-04
-repo: https://git.example.com/candidate/ledgerline
+repo: https://git.example.com/nreed/ledgerline
 live: ""
 private: false
 tags: [invoicing, freelance]
