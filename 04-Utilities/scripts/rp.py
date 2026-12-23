@@ -970,7 +970,7 @@ def cmd_brief(target: str, ws: Path) -> int:
           f"Years of experience: {world.profile.get('years_experience')}", "", section(world.ws, "Positioning"), ""]
     voice = section(world.ws, "Voice")
     if voice:
-        L += ["## How they write (match this in the letter)", "", voice, ""]
+        L += ["## How they write (copy the sound of this in the letter, not its story)", "", voice, ""]
     owners = {}
     for score, b, hits in rank(world, post):
         owners.setdefault(b["owner"], []).append((score, b, hits))
@@ -996,7 +996,7 @@ def cmd_brief(target: str, ws: Path) -> int:
     chk = packet / "out" / "check.md"
     if chk.exists() and "**FAIL**" in read(chk):
         L += ["# Your last attempt failed these checks. Fix them.", "",
-              re.search(r"## Fix these\n(.*?)(?=\n## |\Z)", read(chk), re.S).group(1).strip(), "",
+              re.search(r"## Fix these\n(.*?)(?=\n## (?!Look)|\Z)", read(chk), re.S).group(1).strip(), "",
               "The files as they stand:", "", "```yaml", read(packet / "resume.yml").strip(), "```", ""]
         if (packet / "cover.yml").exists():
             L += ["```yaml", read(packet / "cover.yml").strip(), "```", ""]
@@ -1078,7 +1078,7 @@ def cmd_accept(target: str, reply: str, ws: Path) -> int:
         return cmd_status(ws)
     code = cmd_check(root, render_pdfs=True)
     if code:
-        print("Paste the \"Fix these\" list back into the same chat and ask for corrected files, or run `brief` again\n"
+        print("Paste the \"Fix these\" and \"Look at these\" lists back into the same chat and ask for corrected files, or run `brief` again\n"
               "for a fresh chat: it will include them.")
     return code
 
